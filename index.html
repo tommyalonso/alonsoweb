@@ -1,413 +1,261 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ALONSO AUTOMOTIVE</title>
-    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --black: #0a0a0a;
-            --white: #ffffff;
-            --dark-gray: #1a1a1a;  /* ← NUEVO: Gris oscuro principal */
-            --light-gray: #2a2a2a; /* ← NUEVO: Gris para secciones alternas */
-            --text-gray: #e0e0e0; /* ← NUEVO: Color de texto sobre fondo oscuro */
-            --porsche-font: 'Syncopate', sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alonso Automotive | Coches premium en Santa Cruz de Tenerife</title>
+<meta name="description" content="Alonso Automotive: coches premium y deportivos en Santa Cruz de Tenerife. Premium and sports cars in Tenerife, English and Spanish spoken.">
+<link rel="canonical" href="https://alonsoautomotive.com/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alonso Automotive">
+<meta property="og:title" content="Alonso Automotive | Create Your Legacy">
+<meta property="og:description" content="Coches premium y deportivos en Santa Cruz de Tenerife.">
+<meta property="og:url" content="https://alonsoautomotive.com/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1617814065893-00757125efab?q=80&w=1200&auto=format&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23000%22/><text x=%2250%22 y=%2270%22 font-size=%2262%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Impact,sans-serif%22 font-style=%22italic%22>AA</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoDealer","name":"Alonso Automotive","url":"https://alonsoautomotive.com/","email":"alonsoautomotivetf@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Santa Cruz de Tenerife","addressCountry":"ES"},"knowsLanguage":["es","en"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Syncopate:wght@400;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--bg2:#0f0f0f;--w:#fff;--silver:#b9bec4;--mute:#8a8a8a;--line:#2a2a2a;--red:#d5001c;--d:'Syncopate',sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--silver);font:300 1rem/1.7 'Inter',sans-serif;overflow-x:hidden}
+a{color:inherit}
+section{scroll-margin-top:40px}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-        * {
-            box-sizing: border-box;
-        }
+/* CABECERA */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 5%;background:linear-gradient(rgba(0,0,0,.65),transparent)}
+.logo{font:italic 1.5rem Anton,Impact,sans-serif;letter-spacing:3px;text-transform:uppercase;text-decoration:none;color:#fff;
+  background:#fff url('mbgtrpro.png') 50% 30%/cover;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:.6px rgba(255,255,255,.45);filter:brightness(1.7) contrast(1.1)}
+.links{display:flex;gap:2rem;font:400 .6rem var(--d);letter-spacing:.25em;text-transform:uppercase}
+.links a{color:#fff;text-decoration:none;opacity:.75;transition:opacity .3s}
+.links a:hover{opacity:1}
 
-        body {
-            margin: 0;
-            font-family: 'Inter', sans-serif;
-            background-color: var(--dark-gray); /* ← Cambiado a gris oscuro */
-            color: var(--text-gray); /* ← Texto claro */
-            overflow-x: hidden;
-        }
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 5% 8vh;
+  background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.1) 40%,#000 100%),url('https://images.unsplash.com/photo-1617814065893-00757125efab?q=80&w=1332&auto=format&fit=crop') center/cover}
+.hero h1{margin:0;font:400 clamp(2.6rem,11vw,9rem)/.95 var(--d);text-transform:uppercase;color:#fff}
+.hero p{margin:2.2rem 0 0;font:400 clamp(.55rem,1.6vw,.7rem) var(--d);letter-spacing:.3em;text-transform:uppercase}
 
-        /* NAVEGACIÓN */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 5%;
-            background: var(--dark-gray); /* ← Fondo oscuro */
-            border-bottom: 1px solid #333; /* ← Línea sutil de separación */
-            position: relative;
-            z-index: 10;
-        }
+/* INVENTARIO: cada coche ocupa la pantalla; se colorea al pasar por el centro */
+.inv{padding:9rem 0 2rem}
+.car{margin-bottom:9rem}
+.car img{display:block;width:100%;aspect-ratio:16/9;max-height:90vh;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter 1.4s ease}
+.car:hover img,.car.on img{filter:none}
+.sold img,.sold:hover img,.sold.on img{filter:grayscale(1) brightness(.55)}
+.row{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem 4rem;align-items:end;padding:2rem 5% 0}
+.car h3{margin:0;font:400 clamp(1.1rem,3vw,2.3rem)/1.15 var(--d);text-transform:uppercase;color:#fff}
+.state{display:block;margin-top:1.2rem;font:400 .6rem var(--d);letter-spacing:.25em;text-transform:uppercase;color:var(--mute)}
+.state::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.8rem;background:#fff}
+.sold .state::before{background:none;border:1px solid var(--mute)}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin:0}
+.spec div{border-left:1px solid var(--line);padding-left:1rem}
+.spec dt{font:400 .55rem var(--d);letter-spacing:.25em;text-transform:uppercase;color:var(--mute)}
+.spec dd{margin:.3rem 0 0;font-size:clamp(1rem,1.8vw,1.35rem);color:#fff}
+.ask{display:inline-block;margin-top:1.8rem;padding-bottom:.4rem;font:400 .62rem var(--d);letter-spacing:.25em;text-transform:uppercase;color:#fff;text-decoration:none;border-bottom:1px solid #fff;transition:.3s}
+.ask:hover{color:var(--red);border-color:var(--red)}
 
-        .logo {
-    font-family: Impact, 'Arial Black', sans-serif; /* ← Impact */
-    font-weight: 700;
-    font-style: italic; /* ← Cursiva */
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    font-size: 1.1rem;
-    color: var(--white);
-}
+/* SECCIONES */
+.about,.contact{padding:9rem 5%}
+.about{background:var(--bg2)}
+h2{margin:0 0 2.5rem;font:400 clamp(1.4rem,4.5vw,3.4rem)/1.1 var(--d);text-transform:uppercase;color:#fff}
+.about p{max-width:46ch;margin:0 0 1rem;font-size:clamp(1rem,2vw,1.25rem)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4rem}
+address{font-style:normal}
+address a,.social a{color:#fff}
+.social{display:flex;gap:2rem;margin-top:2rem;font:400 .6rem var(--d);letter-spacing:.25em;text-transform:uppercase}
+input:not([type=checkbox]),textarea{width:100%;background:transparent;border:0;border-bottom:1px solid #444;border-radius:0;color:#fff;padding:15px 0;margin-bottom:12px;font:inherit}
+input:focus,textarea:focus{outline:0;border-bottom-color:#fff}
+::placeholder{color:var(--mute)}
+.consent{display:flex;gap:.6rem;align-items:flex-start;margin:.6rem 0 1.6rem;font-size:.8rem;color:var(--mute)}
+.consent input{margin-top:.3rem;accent-color:#fff}
+.consent a{color:#fff}
+.hp{position:absolute;left:-9999px}
+.send{padding:16px 32px;background:#fff;color:#000;border:0;font:400 .62rem var(--d);letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.send:hover{background:#d8d8d8}
+.send:disabled{opacity:.5;cursor:wait}
+#st{min-height:1.5rem;margin:.8rem 0 0;font-size:.9rem}
+.ok{color:#81c784}.err{color:#ff6b6b}
 
-        /* HERO SECTION */
-        .hero {
-            height: 75vh;
-            min-height: 400px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: var(--white);
-            position: relative;
-            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1617814065893-00757125efab?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
-            background-size: cover;
-            background-position: center center;
-            margin-bottom: 4rem;
-            padding: 2rem;
-        }
+/* PIE Y LEGAL */
+footer{padding:2.5rem 5%;border-top:1px solid var(--line);font-size:.8rem;color:var(--mute)}
+details{border-bottom:1px solid var(--line);padding:1rem 0}
+summary{cursor:pointer;font:400 .62rem var(--d);letter-spacing:.25em;text-transform:uppercase;color:#fff}
+details p{max-width:800px;font-size:.85rem}
+.copy{margin:1.5rem 0 0}
 
-        .hero h1 {
-            font-family: var(--porsche-font);
-            font-size: clamp(2rem, 8vw, 3rem);
-            letter-spacing: clamp(5px, 2vw, 10px);
-            text-transform: uppercase;
-            margin: 0;
-            line-height: 1.2;
-        }
+/* VELOCÍMETRO: la velocidad sube con el scroll; la línea roja es el cuentarrevoluciones */
+.hud{position:fixed;left:5%;bottom:1.5rem;z-index:15;display:flex;align-items:baseline;gap:.6rem;color:#fff;mix-blend-mode:difference;pointer-events:none;font:400 .5rem var(--d);letter-spacing:.25em}
+.hud b{display:inline-block;min-width:3.6ch;font:400 clamp(1.3rem,3vw,2.1rem) var(--d)}
+.rev{position:fixed;top:0;right:0;width:3px;height:100vh;z-index:15;background:rgba(255,255,255,.12);pointer-events:none}
+.rev i{display:block;height:100%;background:var(--red);transform:scaleY(0);transform-origin:top}
 
-        .hero p {
-            font-family: var(--porsche-font);
-            letter-spacing: clamp(2px, 1vw, 4px);
-            text-transform: uppercase;
-            font-size: clamp(0.6rem, 2vw, 0.7rem);
-            margin-top: 1.5rem;
-            opacity: 0.8;
-        }
-
-        /* INVENTARIO */
-        .inventory {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 3rem;
-            padding: 0 5% 5rem 5%;
-        }
-
-        .car-card {
-            overflow: hidden;
-            animation: fadeIn 0.8s ease forwards;
-            position: relative;
-        }
-
-        @keyframes fadeIn { 
-            from { opacity: 0; transform: translateY(20px); } 
-            to { opacity: 1; transform: translateY(0); } 
-        }
-
-        .car-image {
-            width: 100%;
-            height: 350px;
-            object-fit: cover;
-            filter: grayscale(100%);
-            transition: 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .car-card:hover .car-image {
-            filter: grayscale(0%);
-            transform: scale(1.03);
-        }
-
-        .car-info { 
-            padding: 1.5rem 0; 
-            border-top: 1px solid #333; /* ← Borde gris oscuro */
-            margin-top: 10px; 
-        }
-
-        .car-name {
-            font-family: var(--porsche-font);
-            font-size: clamp(0.7rem, 2vw, 0.85rem);
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--white); /* ← Texto blanco */
-        }
-
-        .car-price { 
-            font-weight: 300; 
-            color: #999; /* ← Gris claro para el precio */
-            margin-top: 5px;
-            font-size: clamp(0.85rem, 2vw, 1rem);
-        }
-
-        /* Botón de eliminar coche - ya no se usa pero dejamos el CSS por si acaso */
-        .delete-car-btn {
-            display: none;
-        }
-
-        /* SECCIÓN ABOUT */
-        .about-section {
-            padding: 5rem 5%;
-            background: var(--light-gray); /* ← Gris más claro para contraste */
-            text-align: center;
-        }
-
-        .about-section h2 {
-            font-family: var(--porsche-font);
-            font-size: clamp(1.5rem, 5vw, 2rem);
-            letter-spacing: 5px;
-            text-transform: uppercase;
-            margin-bottom: 2rem;
-            color: var(--white); /* ← Texto blanco */
-        }
-
-        .about-content {
-            max-width: 800px;
-            margin: 0 auto;
-            line-height: 1.8;
-            font-size: clamp(0.9rem, 2vw, 1.1rem);
-            color: var(--text-gray); /* ← Texto gris claro */
-        }
-
-        /* SECCIÓN CONTACTO */
-        .contact-section {
-            padding: 5rem 5%;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 3rem;
-            background: var(--dark-gray); /* ← Fondo oscuro */
-        }
-
-        .contact-info h3 {
-            font-family: var(--porsche-font);
-            font-size: clamp(1.2rem, 4vw, 1.5rem);
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
-            color: var(--white); /* ← Texto blanco */
-        }
-
-        .contact-info p {
-            line-height: 1.8;
-            color: #999; /* ← Texto gris claro */
-            font-size: clamp(0.9rem, 2vw, 1rem);
-        }
-
-        .contact-form {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .contact-form input,
-        .contact-form textarea {
-            width: 100%;
-            background: transparent;
-            border: none;
-            border-bottom: 1px solid #444; /* ← Borde gris oscuro */
-            color: var(--white); /* ← Texto blanco */
-            padding: 15px 0;
-            margin-bottom: 20px;
-            font-family: 'Inter', sans-serif;
-            outline: none;
-            font-size: 1rem;
-        }
-
-        .contact-form input::placeholder,
-        .contact-form textarea::placeholder {
-            color: #666; /* ← Placeholder gris */
-        }
-
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-            border-bottom-color: var(--white); /* ← Borde blanco al hacer foco */
-        }
-
-        .btn-submit {
-            width: 100%;
-            padding: 15px;
-            background: var(--white); /* ← Botón blanco */
-            color: var(--black); /* ← Texto negro */
-            border: none;
-            font-family: var(--porsche-font);
-            font-size: 0.7rem;
-            letter-spacing: 2px;
-            cursor: pointer;
-            margin-top: 10px;
-            text-transform: uppercase;
-        }
-
-        .btn-submit:hover {
-            background: #e0e0e0; /* ← Hover gris claro */
-        }
-
-
-
-        /* MEDIA QUERIES ESPECÍFICAS */
-        @media (max-width: 768px) {
-            nav {
-                padding: 1rem 4%;
-                flex-wrap: wrap;
-            }
-
-            .logo {
-                font-size: 0.9rem;
-                letter-spacing: 3px;
-            }
-
-            .hero {
-                height: 60vh;
-                margin-bottom: 2rem;
-            }
-
-            .inventory {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-                padding: 0 4% 3rem 4%;
-            }
-
-            .car-image {
-                height: 300px;
-            }
-
-            .about-section,
-            .contact-section {
-                padding: 3rem 4%;
-            }
-        }
-
-        @media (max-width: 480px) {
-            nav {
-                padding: 0.8rem 4%;
-            }
-
-            .logo {
-                font-size: 0.75rem;
-                letter-spacing: 2px;
-            }
-
-            .hero {
-                height: 50vh;
-                min-height: 350px;
-            }
-
-            .car-image {
-                height: 250px;
-            }
-
-            .inventory {
-                gap: 1.5rem;
-            }
-        }
-    </style>
+@media(max-width:700px){.row{grid-template-columns:1fr}.car{margin-bottom:6rem}.about,.contact{padding:6rem 5%}}
+@media(max-width:520px){.logo{font-size:1.15rem;letter-spacing:2px}.links a:first-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
 <body>
 
-    <nav>
-        <div class="logo">Alonso Automotive</div>
-    </nav>
+<nav class="top" aria-label="Principal">
+  <a class="logo" href="#">Alonso Automotive</a>
+  <div class="links"><a href="#inventario">Inventario</a><a href="#contacto">Contacto</a></div>
+</nav>
 
-    <header class="hero">
-        <h1>Create Your<br>Legacy</h1>
-        <p>Colección 2025-2026 // Collection 2025-2026</p>
-    </header>
+<header class="hero">
+  <h1>Create<br>Your<br>Legacy</h1>
+  <p>Colección 2025-2026 // Collection 2025-2026</p>
+</header>
 
-    <main class="inventory" id="carContainer">
-    </main>
+<!--
+  INVENTARIO: para añadir un coche copia un bloque <article> completo y cambia los datos.
+  Disponibles primero, vendidos al final. Para marcar uno como vendido añade la clase "sold"
+  (class="car sold"), cambia el texto del estado y borra el enlace "Consultar".
+-->
+<main class="inv" id="inventario">
+  <h2 class="sr">Inventario // Inventory</h2>
 
-    <section class="about-section">
-        <h2>Cars, events & more</h2>
-        <p class="about-content"></p>
-    </section>
+  <article class="car">
+    <img src="https://raw.githubusercontent.com/tommyalonso/alonsoweb/refs/heads/main/img/cla35amg.png" alt="Mercedes CLA35 AMG Track Pace Pack, 2022" loading="lazy">
+    <div class="row">
+      <div><h3>Mercedes CLA35 AMG TRACK PACE PACK</h3><span class="state">Disponible / Available</span></div>
+      <div>
+        <dl class="spec"><div><dt>Año</dt><dd>2022</dd></div><div><dt>Km</dt><dd>79.000</dd></div><div><dt>Precio</dt><dd>49.450 €</dd></div></dl>
+        <a class="ask" href="#contacto" data-car="Mercedes CLA35 AMG TRACK PACE PACK (2022)">Consultar / Inquire</a>
+      </div>
+    </div>
+  </article>
 
-    <section class="contact-section">
-        <div class="contact-info">
-            <h3>Connect</h3>
-            <p>
-                We speak english & spanish<br><br>
-                Santa Cruz de Tenerife, ESPAÑA<br><br>
-                Email:
-                alonsoautomotivetf@gmail.com<br>
-              
-            </p>
-        </div>
-        
-        <form class="contact-form" id="contactForm">
-            <input type="text" id="userName" placeholder="NOMBRE COMPLETO" required>
-            <input type="email" id="userEmail" placeholder="EMAIL" required>
-            <textarea id="userMessage" placeholder="MENSAJE" rows="4" required></textarea>
-            <button type="submit" class="btn-submit">Enviar Solicitud</button>
-        </form>
-    </section>
+  <article class="car">
+    <img src="https://raw.githubusercontent.com/tommyalonso/alonsoweb/refs/heads/main/img/c220d.JPG" alt="Mercedes C220d Estate, 2022" loading="lazy">
+    <div class="row">
+      <div><h3>Mercedes C220d Estate</h3><span class="state">Disponible / Available</span></div>
+      <div>
+        <dl class="spec"><div><dt>Año</dt><dd>2022</dd></div><div><dt>Km</dt><dd>62.000</dd></div><div><dt>Precio</dt><dd>39.500 €</dd></div></dl>
+        <a class="ask" href="#contacto" data-car="Mercedes C220d Estate (2022)">Consultar / Inquire</a>
+      </div>
+    </div>
+  </article>
 
-    <script>
-        // Formulario con mailto (abre el cliente de email del usuario)
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const nombre = document.getElementById('userName').value;
-            const email = document.getElementById('userEmail').value;
-            const mensaje = document.getElementById('userMessage').value;
-            
-            const mailtoLink = `mailto:alonsoautomotivetf@gmail.com?subject=Solicitud de ${nombre}&body=Nombre: ${nombre}%0D%0AEmail: ${email}%0D%0A%0D%0AMensaje:%0D%0A${encodeURIComponent(mensaje)}`;
-            
-            window.location.href = mailtoLink;
-        });
-    </script>
-  
+  <article class="car sold">
+    <img src="https://github.com/tommyalonso/alonsoweb/blob/main/img/IMG_2035.jpeg?raw=true" alt="Mercedes CLA-AMG Full Kit, 2018" loading="lazy">
+    <div class="row">
+      <div><h3>Mercedes CLA-AMG FULL KIT</h3><span class="state">Vendido / Sold</span></div>
+      <div>
+        <dl class="spec"><div><dt>Año</dt><dd>2018</dd></div><div><dt>Km</dt><dd>34.000</dd></div><div><dt>Precio</dt><dd>32.000 €</dd></div></dl>
+      </div>
+    </div>
+  </article>
+</main>
 
+<section class="about" id="nosotros">
+  <h2>Cars, events &amp; more</h2>
+  <!-- EDITA ESTOS TEXTOS con tu propia presentación -->
+  <p>Alonso Automotive es un espacio dedicado a los coches premium y deportivos en Santa Cruz de Tenerife: compra, venta y eventos para los amantes del motor.</p>
+  <p>A home for premium and sports cars in Tenerife. We speak English and Spanish.</p>
+</section>
 
-    <script>
-        // INVENTARIO DE VEHÍCULOS
-        // Para añadir un nuevo vehículo, simplemente agrega un objeto con este formato:
-        // { name: "MODELO DEL COCHE", price: "PRECIO", details: "KILÓMETROS", img: "URL_DE_LA_IMAGEN" }
-        
-        let cars = [
-             { 
-                name: "Mercedes CLA35 AMG TRACK PACE PACK", 
-                year: "2022",
-                price: "49.450 €", 
-                details: "79.000 KM",
-                state: "DISPONIBLE/AVAILABLE",
-                img: "https://raw.githubusercontent.com/tommyalonso/alonsoweb/refs/heads/main/img/cla35amg.png" 
-            },
-            { 
-                name: "Mercedes C220d Estate", 
-                year: "2022",
-                price: "39.500 €", 
-                details: "62.000 KM",
-                state: "DISPONIBLE/AVAILABLE",
-                img: "https://raw.githubusercontent.com/tommyalonso/alonsoweb/refs/heads/main/img/c220d.JPG" 
-            },
-            { 
-                name: "Mercedes CLA-AMG FULL KIT", 
-                year: "2018",
-                price: "32.000 €", 
-                details: "34.000 KM",
-                state: "VENDIDO/SOLD",
-                img: "https://github.com/tommyalonso/alonsoweb/blob/main/img/IMG_2035.jpeg?raw=true" 
-            }
-            // Añade más vehículos aquí siguiendo el mismo formato
-        ];
+<section class="contact" id="contacto">
+  <div>
+    <h2>Connect</h2>
+    <address>
+      We speak English &amp; Spanish<br>
+      Santa Cruz de Tenerife, ESPAÑA<br><br>
+      <a href="mailto:alonsoautomotivetf@gmail.com">alonsoautomotivetf@gmail.com</a>
+    </address>
+    <div class="social">
+      <!-- SUSTITUYE TU_USUARIO por tu perfil real de Instagram -->
+      <a href="https://instagram.com/TU_USUARIO" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Santa+Cruz+de+Tenerife" target="_blank" rel="noopener">Google Maps</a>
+    </div>
+  </div>
 
-        const container = document.getElementById('carContainer');
+  <!-- FORMULARIO: crea una cuenta en formspree.io y cambia TU_ID_AQUI por tu ID -->
+  <form id="cf" action="https://formspree.io/f/TU_ID_AQUI" method="POST">
+    <label class="sr" for="n">Nombre completo</label>
+    <input id="n" name="nombre" type="text" placeholder="NOMBRE COMPLETO" autocomplete="name" required>
+    <label class="sr" for="e">Email</label>
+    <input id="e" name="email" type="email" placeholder="EMAIL" autocomplete="email" required>
+    <label class="sr" for="msg">Mensaje</label>
+    <textarea id="msg" name="mensaje" rows="4" placeholder="MENSAJE" required></textarea>
+    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="consent"><input type="checkbox" name="consentimiento" required><span>He leído y acepto la <a href="#privacidad">política de privacidad</a>.</span></label>
+    <button class="send" type="submit">Enviar solicitud</button>
+    <p id="st" role="status" aria-live="polite"></p>
+  </form>
+</section>
 
-        function renderCars() {
-            container.innerHTML = '';
-            cars.forEach((car, index) => {
-                container.innerHTML += `
-                    <div class="car-card">
-                        <img src="${car.img}" class="car-image" alt="${car.name}">
-                        <div class="car-info">
-                            <div class="car-name">${car.name}</div>
-                            <div class="car-year">${car.year}</div>
-                            <div class="car-details">${car.details}</div>
-                            <div class="car-state">${car.state}</div>
-                            <div class="car-price">${car.price}</div>
-                        </div>
-                    </div>
-                `;
-            });
-        }
+<footer>
+  <!-- RELLENA los datos entre corchetes. Son textos modelo: conviene que los revise un profesional. -->
+  <details id="aviso-legal">
+    <summary>Aviso legal</summary>
+    <p>Titular: [NOMBRE O RAZÓN SOCIAL], NIF/CIF [XXXXXXXXX], con domicilio en Santa Cruz de Tenerife (España). Contacto: alonsoautomotivetf@gmail.com.</p>
+    <p>Los contenidos de esta web (textos, imágenes y marca) pertenecen al titular o se usan con autorización, y no pueden reproducirse sin permiso. La información de los vehículos es orientativa y no constituye una oferta vinculante: precios y disponibilidad pueden cambiar sin previo aviso.</p>
+  </details>
+  <details id="privacidad">
+    <summary>Política de privacidad</summary>
+    <p>Responsable: [NOMBRE O RAZÓN SOCIAL], NIF/CIF [XXXXXXXXX]. Finalidad: atender la consulta que envías mediante el formulario. Base jurídica: tu consentimiento.</p>
+    <p>Destinatarios: el servicio de formularios Formspree, que actúa como encargado del tratamiento y puede alojar datos fuera de la UE. Conservación: el tiempo necesario para atender tu consulta.</p>
+    <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a alonsoautomotivetf@gmail.com. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+  </details>
+  <p class="copy">&copy; 2026 Alonso Automotive &middot; Santa Cruz de Tenerife &middot; <a href="#aviso-legal">Aviso legal</a> &middot; <a href="#privacidad">Privacidad</a></p>
+</footer>
 
-        // Renderizar los coches al cargar la página
-        renderCars();
-    </script>
+<div class="hud" aria-hidden="true"><b id="spd">000</b><span>km/h</span></div>
+<div class="rev" aria-hidden="true"><i id="rev"></i></div>
+
+<script>
+// Velocímetro: la velocidad sube con el scroll (curva suave, como una aceleración)
+var spd=document.getElementById('spd'),rev=document.getElementById('rev'),raf=0;
+function hud(){
+  raf=0;
+  var m=document.documentElement.scrollHeight-innerHeight,p=m>0?Math.min(1,Math.max(0,scrollY/m)):0;
+  spd.textContent=String(Math.round(p*p*(3-2*p)*320)).padStart(3,'0');
+  rev.style.transform='scaleY('+p+')';
+}
+addEventListener('scroll',function(){raf||(raf=requestAnimationFrame(hud))},{passive:true});hud();
+
+// Cada coche se colorea cuando pasa por el centro de la pantalla (también en móvil)
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{rootMargin:'-35% 0px -35% 0px'});
+  document.querySelectorAll('.car').forEach(function(c){io.observe(c)});
+}
+
+// Botón "Consultar": rellena el mensaje con el coche elegido
+document.querySelectorAll('[data-car]').forEach(function(a){
+  a.addEventListener('click',function(){
+    document.getElementById('msg').value='Hola, me interesa el '+a.dataset.car+'. / Hi, I am interested in the '+a.dataset.car+'.';
+    setTimeout(function(){document.getElementById('msg').focus({preventScroll:true})},700);
+  });
+});
+
+// Envío del formulario sin salir de la página
+var f=document.getElementById('cf'),st=document.getElementById('st');
+f.addEventListener('submit',async function(e){
+  e.preventDefault();
+  var b=f.querySelector('button');b.disabled=true;st.className='';st.textContent='Enviando…';
+  try{
+    var r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+    if(!r.ok)throw new Error();
+    f.reset();st.className='ok';st.textContent='Mensaje enviado. Te responderemos lo antes posible.';
+  }catch(err){
+    st.className='err';st.textContent='No se pudo enviar. Escríbenos a alonsoautomotivetf@gmail.com';
+  }
+  b.disabled=false;
+});
+
+// Abre el apartado legal al pulsar sus enlaces
+function openLegal(){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView();}}
+addEventListener('hashchange',openLegal);openLegal();
+</script>
 </body>
 </html>
+
